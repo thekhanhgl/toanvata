@@ -13,8 +13,11 @@ export function recommend(events, now=Date.now()) {
   const scores=skills.map((s,i)=>profile(events,i));
   const unseen=scores.findIndex(s=>!s.count);
   if(unseen>=0) return {skill:unseen,reason:'Khảo sát ban đầu: cần một lần thử cho mỗi kỹ năng.'};
-  const weak=scores.findIndex(s=>s.score<0.72 || s.count<3);
-  if(weak>=0) return {skill:weak,reason:scores[weak].score<0.72?'Củng cố kỹ năng có bằng chứng đúng còn thấp.':'Thử thêm một biến thể để kiểm tra độ ổn định.'};
+  // Among skills still needing practice, revisit the least recently attempted.
+  const candidates=skills.map((_,i)=>i).filter(i=>scores[i].score<0.72 || scores[i].count<3);
+  const lastIndex=i=>events.map(event=>event.skill).lastIndexOf(i);
+  const weak=candidates.sort((a,b)=>lastIndex(a)-lastIndex(b))[0] ?? -1;
+  if(weak>=0) return {skill:weak,reason:scores[weak].score<0.72?'Củng cố kỹ năng còn yếu đã chờ lâu nhất trong lượt ôn.':'Thử thêm một biến thể để kiểm tra độ ổn định.'};
   const oldest=skills.map((_,i)=>events.filter(e=>e.skill===i).at(-1).at);
   const skill=oldest.indexOf(Math.min(...oldest));
   return {skill,reason:now-oldest[skill]>=3*86400000?'Đã đến lượt ôn sau ba ngày.':'Đã đạt ngưỡng thử nghiệm. Em có thể nghỉ hoặc thử thêm.'};
