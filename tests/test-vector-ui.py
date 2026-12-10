@@ -30,9 +30,9 @@ with sync_playwright() as pw:
   ctx.set_offline(True);pg.reload();assert 'magnitude' in pg.locator('#skill').inner_text()
   pg.locator('#mode').select_option('fixed');pg.wait_for_function("document.querySelector('#reason')?.textContent.includes('cố định')")
   pg.goto(root+'lab/research.html');pg.locator('#setup button').click();pg.locator('#pre').fill('4');pg.locator('#record button').click();assert '0/1' in pg.locator('#summary').inner_text()
-  pg.locator('#list input').fill('7');pg.locator('#list input').press('Tab');assert '3.00' in pg.locator('#summary').inner_text()
+  pg.locator('#list input[type=number]').fill('7');pg.locator('#list input[type=number]').press('Tab');assert '3.00' in pg.locator('#summary').inner_text()
   with pg.expect_download() as f:pg.locator('#export').click()
   data=pathlib.Path(f.value.path()).read_text();assert 'DEMO,' in data and ',fixed,4,7' in data
-  pg.reload();pg.locator('#importfile').set_input_files({'name':'session.csv','mimeType':'text/csv','buffer':data.encode()});pg.locator('#list input').wait_for();assert '3.00' in pg.locator('#summary').inner_text()
+  pg.reload();pg.locator('#importfile').set_input_files({'name':'session.csv','mimeType':'text/csv','buffer':data.encode()});pg.locator('#list input[type=number]').wait_for();assert '3.00' in pg.locator('#summary').inner_text()
   print(width,'math, state, offline reload, fixed arm, anonymous CSV PASS',flush=True);ctx.close()
  b.close()
