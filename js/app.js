@@ -182,7 +182,7 @@
     completeUI();
     const f = $('#lessonFrame');
     fetch(l.path, { method: 'HEAD' }).then((r) => {
-      if (!r.ok) $('#frameWrap').innerHTML = box('Bài học này chưa có nội dung (không tìm thấy file ' + esc(l.path) + ').');
+      if (!r.ok && f && f.isConnected) f.parentElement.innerHTML = box('Bài học này chưa có nội dung (không tìm thấy file ' + esc(l.path) + ').');
     }).catch(() => {});
     if (f) {
       f.addEventListener('load', () => numberTitle(f, l));
@@ -354,7 +354,7 @@
     else if (route === 'lesson') {
       const id = decodeURIComponent(parts[1] || ''), l = byId(id);
       view.innerHTML = lessonView(id);
-      if (l) { P.recordView(id); afterLesson(l); }
+      if (currentId === id) { P.recordView(id); afterLesson(l); }
     } else view.innerHTML = `<h1>Không tìm thấy trang</h1>${box('<a href="#/">Về trang chủ</a>')}`;
     document.querySelectorAll('#side [data-nav]').forEach((a) => a.classList.toggle('on', a.dataset.nav === (route === 'lesson' ? 'courses' : route) && !(route === 'courses' && (params.get('stage') || params.get('grade')))));
     if (!error) quickMenu(route, params);

@@ -19,7 +19,7 @@
     } catch (e) { return null; }
     return true;
   }
-  function session() { try { var s = JSON.parse(ls(SESSION)); return s && s.token && s.user ? s : null; } catch (e) { return null; } }
+  function session() { if (!API) return null; try { var s = JSON.parse(ls(SESSION)); return s && s.token && s.user ? s : null; } catch (e) { return null; } }
   function key() { var s = session(); return s ? BASE + ':' + s.user.tk.toLowerCase() : BASE; }
   function empty() { return { version: 1, grade: 10, completed: {}, history: [], quiz: {} }; }
   function load() {

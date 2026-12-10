@@ -1,6 +1,8 @@
 import {skills,profile,recommend,question} from './model.mjs';
 const el=id=>document.getElementById(id);
-const key='pks.vector.practice.v1';
+const mode=new URLSearchParams(location.search).get('mode')==='fixed'?'fixed':'adaptive';
+el('mode').value=mode;el('mode').onchange=()=>{const u=new URL(location.href);u.searchParams.set('mode',el('mode').value);location.assign(u);};
+const key='pks.vector.practice.v1.'+mode;
 let events=[],saved=true;
 try{
  const data=JSON.parse(localStorage.getItem(key)||'[]');
@@ -15,7 +17,7 @@ function overview(){el('scores').replaceChildren(...skills.map((s,i)=>{
  bar.max=1;bar.value=v.count?v.score:0;p.append(bar);return p;
 }));}
 function start(){
- locked=false;task=recommend(events);item=question(task.skill,events.filter(e=>e.skill===task.skill).length);
+ locked=false;task=mode==='fixed'?{skill:events.length%skills.length,reason:'Luyện lần lượt ba kỹ năng theo thứ tự cố định.'}:recommend(events);item=question(task.skill,events.filter(e=>e.skill===task.skill).length);
  const s=skills[task.skill];el('reason').textContent=task.reason;el('skill').textContent=s.name+' · '+s.term;
  el('lesson').href='../#/lesson/'+s.lesson;el('feedback').textContent='';el('next').hidden=true;el('quiz').hidden=false;el('answer').value='';translate();overview();
 }
@@ -25,6 +27,11 @@ el('quiz').onsubmit=e=>{
  events.push({skill:task.skill,ok,at:Date.now()});
  if(saved)try{localStorage.setItem(key,JSON.stringify(events));}catch{saved=false;el('saveStatus').textContent='Không lưu được. Kết quả hiện chỉ có trong phiên này.'}
  el('feedback').textContent=(ok?'Đúng. ':'Đáp số đúng là '+item.answer+'. ')+skills[task.skill].hint;el('next').hidden=false;el('quiz').hidden=true;overview();
+};
+el('log').onclick=()=>{
+ const rows=['mode,skill,correct,at_ms',...events.map(e=>[mode,e.skill,Number(e.ok),e.at].join(','))];
+ const url=URL.createObjectURL(new Blob([rows.join('\r\n')],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');a.download='practice-'+mode+'.csv';a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
 el('next').onclick=start;el('lang').onchange=translate;
 el('speak').onclick=()=>{if(!window.speechSynthesis){el('feedback').textContent=item.en;return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(item.en);u.lang='en-US';u.onerror=()=>el('feedback').textContent=item.en;speechSynthesis.speak(u);};
