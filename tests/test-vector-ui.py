@@ -24,6 +24,7 @@ with sync_playwright() as pw:
   pg.locator('#lang').select_option('en');assert 'horizontal' in pg.locator('#prompt').inner_text()
   pg.locator('#answer').fill('1');pg.locator('#quiz button').click();assert pg.locator('#feedback').inner_text().startswith('Đúng')
   pg.reload();assert 'magnitude' in pg.locator('#skill').inner_text()
+  pg.locator('#wordanswer').fill('displacement');pg.locator('#wordquiz button').click();assert 'Đúng' in pg.locator('#wordfeedback').inner_text()
   if width==360 and os.getenv('PKS_SCREENSHOT'):pg.screenshot(path=os.environ['PKS_SCREENSHOT'],full_page=True)
   pg.evaluate('navigator.serviceWorker.ready');pg.reload();pg.wait_for_function('!!navigator.serviceWorker.controller')
   ctx.set_offline(True);pg.reload();assert 'magnitude' in pg.locator('#skill').inner_text()
@@ -32,5 +33,6 @@ with sync_playwright() as pw:
   pg.locator('#list input').fill('7');pg.locator('#list input').press('Tab');assert '3.00' in pg.locator('#summary').inner_text()
   with pg.expect_download() as f:pg.locator('#export').click()
   data=pathlib.Path(f.value.path()).read_text();assert 'DEMO,' in data and ',fixed,4,7' in data
+  pg.reload();pg.locator('#importfile').set_input_files({'name':'session.csv','mimeType':'text/csv','buffer':data.encode()});pg.locator('#list input').wait_for();assert '3.00' in pg.locator('#summary').inner_text()
   print(width,'math, state, offline reload, fixed arm, anonymous CSV PASS',flush=True);ctx.close()
  b.close()
