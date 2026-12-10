@@ -8,7 +8,7 @@
 (function (w) {
   'use strict';
   /* Địa chỉ Web app Apps Script (…/exec). Để trống thì website chạy như cũ, không có đăng nhập. */
-  var API = w.MATHBRIDGE_API || 'https://script.google.com/macros/s/AKfycbyA7C_jhTamq9t7PSOjrr8db5dcUTMK31O8g9OtTBvDxMBMS_puxIh1r4xAUrVtT7nN/exec';
+  var API = w.MATHBRIDGE_API || '';
   var BASE = 'mathbridge_progress', SESSION = 'mathbridge_session', OUTBOX = 'mathbridge_outbox';
   var listeners = [];
 
@@ -19,7 +19,7 @@
     } catch (e) { return null; }
     return true;
   }
-  function session() { try { var s = JSON.parse(ls(SESSION)); return s && s.token && s.user ? s : null; } catch (e) { return null; } }
+  function session() { if (!API) return null; try { var s = JSON.parse(ls(SESSION)); return s && s.token && s.user ? s : null; } catch (e) { return null; } }
   function key() { var s = session(); return s ? BASE + ':' + s.user.tk.toLowerCase() : BASE; }
   function empty() { return { version: 1, grade: 10, completed: {}, history: [], quiz: {} }; }
   function load() {

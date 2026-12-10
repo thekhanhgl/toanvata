@@ -1,0 +1,9 @@
+# Từ điển dữ liệu
+
+Dữ liệu luyện cục bộ: skill (số nguyên 0–2 tương ứng tọa độ, độ dài, tích vô hướng); ok (đúng/sai); at (mili giây Unix, để xác định thứ tự và hạn ôn). Không thu tên, lớp, địa chỉ, định vị. Trên thiết bị dùng chung các lượt cùng chế độ có thể bị trộn. Dùng hồ sơ trình duyệt mới riêng cho mỗi người khi thử nghiệm.
+
+Nhật ký xuất từ máy học sinh gồm mode, skill, correct và at_ms. Không tự nối hai thiết bị. Thẻ điền từ có lịch 1, 3, 7 ngày khi trả lời đúng, sau một phút khi sai.
+
+CSV phiên: type (DEMO để tập thao tác hoặc RESEARCH khi được duyệt), session (UUID), participant (UUID), arm (fixed/adaptive), pre, post (0–10). post rỗng nghĩa là chưa đo. Chỉ các cặp đủ điểm mới tham gia tính mức tiến bộ trung bình. Một dòng cho một người; bảng đối chiếu danh tính nếu cần do giáo viên giữ riêng và kiểm soát truy cập. Không gửi CSV lên GitHub.
+
+Biểu mẫu mở rộng ghi riêng mã phiên, mã người, điểm CLIL, đề chuyển giao, điểm trễ, số lần luyện, phút thực học và lý do thiếu. Đồng hồ trên thiết bị có thể sai. Không dùng dấu thời gian để suy ra trí thông minh hoặc xếp loại chính thức.

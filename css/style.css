@@ -211,3 +211,11 @@ body.gated #view{max-width:none;margin:0;padding:0;min-height:100vh;min-height:1
   .az a{flex:none}
 }
 .vsearch .btn{flex:none;width:auto;padding-left:16px;padding-right:16px}.vsearch input{width:auto}
+
+/* PKS MathEnglish: learning workspace */
+.home .hero{background:linear-gradient(125deg,#073f3e,#126456);border-color:#17554d;color:#fff;isolation:isolate}
+.home .hero .slogan,.home .hero .lead,.home .hero .steps-line{color:#fff}
+.home .hero .hero-art{opacity:.24;pointer-events:none}
+.home .hero .btn{background:#fff;color:#094f46;border:1px solid #fff}
+.home .hero .btn.ghost{background:#124e48;color:#fff;border-color:#a9d9c8}
+@media(max-width:480px){.home .hero .row a{min-height:44px}.home .hero .hero-text{width:100%}}
