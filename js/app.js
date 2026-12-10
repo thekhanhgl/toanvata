@@ -90,10 +90,10 @@
     const DEMO = (byId('g10-vec-05') && !byId('g10-vec-05').locked) ? 'g10-vec-05' : ((live()[0] || {}).id || '');
     return `<div class="home"><div class="home-art" aria-hidden="true">${A.back}</div>
     <section class="hero card yellow"><div class="hero-art" aria-hidden="true">${A.hero}</div><div class="hero-text">
-      <h1 class="slogan">Toán và Tiếng Anh</h1>
+      <h1 class="slogan">PKS MathEnglish</h1>
       <p class="lead">Hiểu Toán bằng tiếng Việt, làm quen Toán bằng tiếng Anh!</p>
-      <p class="steps-line">Học từng bước – Hiểu bản chất – Tự tin khám phá.</p>
-      <div class="row"><a class="btn" href="#/dashboard">Vào học thôi</a><a class="btn ghost" href="#/courses">Xem các bài học</a></div></div></section>
+      <p class="steps-line">Hiểu Toán – Vững tiếng Anh – Học theo cách của bạn.</p>
+      <div class="row"><a class="btn" href="#/dashboard">Tiếp tục học</a><a class="btn ghost" href="lab/">Kiểm tra năng lực vectơ</a><a class="btn ghost" href="#/courses">Xem các bài học</a></div></div></section>
     <section class="levels-intro" aria-labelledby="lvTitle"><h2 id="lvTitle">Học Toán theo ba mức ngôn ngữ</h2>
       <p class="muted">Mỗi bài học có ba cách trình bày trên cùng một trang. Em tự chọn mức phù hợp và đổi mức bằng một nút bấm; nội dung Toán giữ nguyên.</p>
       <div class="grid levels">
@@ -159,7 +159,7 @@
 
   function lessonView(id) {
     const l = byId(id);
-    if (!l || l.locked || GRADES.indexOf(l.grade) < 0) return `<h1>Không tìm thấy bài học</h1>${box(`Không có bài học "${esc(id)}". <a href="#/courses">Quay lại chương trình học</a>.`)}`;
+    if (!l || GRADES.indexOf(l.grade) < 0) return `<h1>Không tìm thấy bài học</h1>${box(`Không có bài học "${esc(id)}". <a href="#/courses">Quay lại chương trình học</a>.`)}`;
     if (l.locked) return `<nav class="crumb"><a href="#/">Trang chủ</a> / <a href="#/courses?grade=${l.grade}">Lớp ${l.grade}</a></nav><h1>${esc(l.title)}</h1>${box(`Bài này đang <b>tạm khóa</b>: ${esc(l.lockNote || '')}. <a href="#/courses?grade=${l.grade}">Quay lại danh sách bài</a>.`)}`;
     currentId = id;
     const sib = byGrade(l.grade), i = sib.indexOf(l), prev = sib[i - 1], next = sib[i + 1];
