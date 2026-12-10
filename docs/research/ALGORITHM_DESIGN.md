@@ -19,3 +19,7 @@ flowchart TD
  F -->|Có| G[Củng cố]
  F -->|Không| H[Ôn kỹ năng lâu nhất]
 ```
+
+## Lộ trình sau đăng nhập • 11/12/2026
+
+Trang Tổng quan và Tiến độ dùng cùng một quy tắc. Lấy khối đã chọn rõ trên máy; nếu chưa chọn, dùng lớp ghi trên tài khoản. Trong khối này, tìm lần mở gần nhất của một bài còn mở và chưa hoàn thành. Khi chưa có bài dở, dùng thứ tự chương trình và các bài tiên quyết đã khai báo. Thẻ ôn tập hiển thị riêng: xét kết quả nộp gần nhất của từng bài, chọn bài có lượt nộp gần đây nhất dưới 70%. Hiển thị điểm và mức luyện làm căn cứ. Ngưỡng này là lựa chọn thiết kế để gợi ý ôn, cần đánh giá bằng dữ liệu thực. Một lượt mở bài chỉ cho biết em đã truy cập; không suy ra số phút học, vị trí đọc hay năng lực. Dùng dữ liệu SYNTHETIC để thử trình duyệt bằng tests/test-learning-plan.py. Chức năng này do AI hỗ trợ triển khai trên bản cố vấn.

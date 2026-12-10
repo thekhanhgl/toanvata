@@ -78,6 +78,34 @@
     return todo.find((l) => (l.prerequisites || []).every(ok)) || todo[0] || null;
   }
 
+  function learningGrade(d) {
+    const match = /^(10|11|12|[6-9])(?:[^0-9]|$)/.exec(String(A.user()?.lop || '').trim());
+    return [d.selectedGrade, match && Number(match[1]), d.grade, 10].find(g => GRADES.includes(g));
+  }
+  function learningPlan(d, g) {
+    const available = byGrade(g);
+    const incomplete = id => available.some(l => l.id === id) && !d.completed[id];
+    const recent = d.history.find(h => h.type === 'view' && incomplete(h.id));
+    const resumeId = recent?.id || (incomplete(d.lastLesson) ? d.lastLesson : null);
+    const scores = Object.values(d.quiz || {}).filter(q => q && Number.isFinite(q.last) &&
+      q.attempts > 0 && available.some(l => l.id === q.id)).sort((a,b) => String(b.lastAt).localeCompare(String(a.lastAt)));
+    const seen = new Set();
+    const review = scores.find(q => {
+      if (seen.has(q.id)) return false;
+      seen.add(q.id);
+      return q.last < 70;
+    });
+    const next = resumeId ? byId(resumeId) : nextFor(g);
+    const primary = next ? '<div class="card mint"><h3>'+ (resumeId ? 'Học tiếp bài đang dở' : 'Bài tiếp theo') +
+      '</h3><p>'+ (resumeId ? 'Đây là bài gần nhất em đã mở trong khối này và chưa đánh dấu hoàn thành.' :
+      'Bài chưa hoàn thành được chọn theo thứ tự chương trình và thông tin tiên quyết hiện có.') +
+      '</p><a class="btn" href="#/lesson/'+encodeURIComponent(next.id)+'">'+esc(ttl(next))+'</a></div>' :
+      box(available.length ? 'Em đã hoàn thành các bài đang mở của khối này.' : 'Khối này đang được bổ sung bài.');
+    const practice = review ? '<div class="card blue"><h3>Nên luyện lại</h3><p>Lần nộp gần nhất của bài này đạt '+
+      esc(review.last)+'% ở mức '+esc(review.level)+'. Hệ thống gợi ý ôn khi kết quả dưới 70%.</p>'+link(review.id)+'</div>' : '';
+    return '<h2>Lộ trình của em · Lớp '+g+'</h2><div class="grid">'+primary+practice+'</div>';
+  }
+
   /* ===== CÁC TRANG ===== */
   function home() {
     const A = window.MathBridgeArt || { back: '', hero: '', stage: {} };
@@ -107,14 +135,14 @@
       <div class="card mint"><h3>Lời giải hai thứ tiếng</h3><p>Mỗi câu luyện tập có đáp án và lời giải bằng tiếng Việt và tiếng Anh.</p></div>
       <div class="card lavender"><h3>Kiểm tra qua bài</h3><p>Đề 20 câu (Nhận biết – Thông hiểu – Vận dụng), đạt từ 90% mới qua bài; chưa đạt thì làm đề mới tương đương.</p></div></div>
     <h2>Lộ trình học</h2><ol class="steps"><li>Chọn cấp học, lớp và chủ đề.</li><li>Học từng bài theo thứ tự gợi ý.</li><li>Làm phần Luyện tập: mỗi câu xem ngay đáp án và lời giải.</li><li>Làm bài Kiểm tra qua bài: đạt từ 90% là hoàn thành bài học.</li></ol>
-    <h2>Tiến độ của bạn</h2><div class="card lavender">${bar(all.pct)}<p>${all.done}/${all.total} bài đã hoàn thành (${all.pct}%). Lưu trên trình duyệt này.</p></div></div>`;
+    <h2>Tiến độ của bạn</h2><div class="card lavender">${bar(all.pct)}<p>${all.done}/${all.total} bài đã hoàn thành (${all.pct}%). ${window.MathBridgeAccount.user() ? 'Tiến độ được đồng bộ khi có mạng.' : 'Lưu trên trình duyệt này.'}</p></div></div>`;
   }
 
   function dashboard() {
-    const d = P.get(); const g = GRADES.includes(d.grade) ? d.grade : 10; const s = stats(g);
+    const d = P.get(); const g = learningGrade(d); const s = stats(g);
     const recent = [], seen = {};
     d.history.forEach((h) => { if (h.type === 'view' && !seen[h.id] && byId(h.id) && !byId(h.id).locked && recent.length < 4) { seen[h.id] = 1; recent.push(byId(h.id)); } });
-    const nx = nextFor(g);
+
     return `<h1>Tổng quan học tập</h1>
     <label class="field">Khối lớp đang học
       <select id="gradeSel">${gradeOptions(g)}</select></label>
@@ -122,7 +150,7 @@
       <div class="card blue"><small>Tổng số bài lớp ${g}</small><div class="stat">${s.total}</div></div>
       <div class="card mint"><small>Đã hoàn thành</small><div class="stat">${s.done}</div></div>
       <div class="card lavender"><small>Tỷ lệ hoàn thành</small><div class="stat">${s.pct}%</div>${bar(s.pct)}</div></div>
-    <h2>Bài học gợi ý tiếp theo</h2>${nx ? `<div class="grid">${lessonCard(nx)}</div>` : box(s.total ? 'Bạn đã hoàn thành mọi bài của lớp này.' : 'Lớp này chưa có bài học.')}
+    ${learningPlan(d,g)}
     <h2>Bài học gần đây</h2>${recent.length ? `<div class="grid">${recent.map(lessonCard).join('')}</div>` : box('Bạn chưa mở bài học nào.')}
     <h2>Truy cập nhanh</h2><div class="row"><a class="btn" href="#/vocab">Từ vựng Toán học</a><a class="btn ghost" href="#/courses?grade=${g}">Danh sách bài lớp ${g}</a></div>`;
   }
@@ -256,9 +284,10 @@
       <div class="card mint"><small>Số bài đã hoàn thành</small><div class="stat">${done.length}</div></div></div>
     <h2>Hoàn thành theo cấp học</h2><div class="grid">${STAGES.map((st) => { const s = stats(st.grades), gs = st.grades.filter((g) => byGrade(g).length).map((g) => { const t = stats(g); return `Lớp ${g}: ${t.done}/${t.total}`; }).join(' · ');
       return `<div class="card ${st.color}"><h3>${st.name}</h3><p class="range">${st.range}</p>${bar(s.pct)}<small>${s.total ? `${s.done}/${s.total} (${s.pct}%)` : 'Đang biên soạn'}</small>${gs ? `<p><small>${gs}</small></p>` : ''}</div>`; }).join('')}</div>
+    ${learningPlan(d,learningGrade(d))}
     <h2>Chủ đề đã học</h2>${topics.length ? `<p class="chips">${topics.map((t) => `<span class="chip">${esc(t)}</span>`).join('')}</p>` : box('Chưa có chủ đề nào hoàn thành.')}
     ${quizTable(d)}
-    <h2>Lịch sử học tập</h2>${d.history.length ? `<ul class="hist">${d.history.slice(0, 20).map((h) => `<li>${fmt(h.at)} – ${h.type === 'complete' ? 'Hoàn thành' : 'Đã mở'}: ${link(h.id)}</li>`).join('')}</ul>` : box('Chưa có lịch sử.')}
+    <h2>Lịch sử học tập</h2>${d.history.length ? `<ul class="hist">${d.history.slice(0, 20).map((h) => `<li>${fmt(h.at)} – ${h.type === 'complete' ? 'Hoàn thành' : h.type === 'quiz' ? 'Nộp bài luyện' : 'Đã mở'}: ${link(h.id)}</li>`).join('')}</ul>` : box('Chưa có lịch sử.')}
     ${A.user() ? '' : '<p><button class="btn ghost" data-action="reset">Xóa toàn bộ tiến độ</button></p>'}`;
   }
   function quizTable(d) {
@@ -287,6 +316,7 @@
     <form id="loginForm" class="card login-card" autocomplete="on">
       <label class="field">Tên đăng nhập<input name="user" required autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Tên đăng nhập do giáo viên cấp"></label>
       <label class="field">Mật khẩu<input name="pass" type="password" required autocomplete="current-password" placeholder="Mật khẩu do giáo viên cấp"></label>
+      <label style="display:flex;align-items:center;gap:.5rem"><input style="width:auto" type="checkbox" name="remember">Ghi nhớ trên thiết bị cá nhân (tối đa 7 ngày)</label>
       <p id="loginMsg" class="err" role="alert"></p>
       <button class="btn" type="submit">Đăng nhập</button>
       <p class="muted"><small>Tài khoản do giáo viên cấp. Quên mật khẩu, hãy hỏi giáo viên. Trên máy dùng chung, nhớ bấm Đăng xuất khi học xong.</small></p>
@@ -308,7 +338,8 @@
         <form id="loginForm" class="gate-login" autocomplete="on">
           <input name="user" required autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Tên đăng nhập" aria-label="Tên đăng nhập">
           <input name="pass" type="password" required autocomplete="current-password" placeholder="Mật khẩu" aria-label="Mật khẩu">
-          <p id="loginMsg" class="err" role="alert"></p>
+          <label style="display:flex;align-items:center;gap:.5rem"><input style="width:auto" type="checkbox" name="remember">Ghi nhớ trên thiết bị cá nhân (tối đa 7 ngày)</label>
+      <p id="loginMsg" class="err" role="alert"></p>
           <button class="btn ghost" type="submit">Đăng nhập</button>
         </form>
         <p class="gate-note">Khách: tiến độ chỉ lưu trên máy này. Tài khoản do giáo viên cấp: lưu tiến độ, học tiếp trên máy khác.</p>
@@ -340,7 +371,7 @@
 
   function render() {
     const [path, qs] = (location.hash.slice(1) || '/').split('?');
-    const params = new URLSearchParams(qs || ''), parts = path.split('/').filter(Boolean), route = parts[0] || 'home';
+    const params = new URLSearchParams(qs || ''), parts = path.split('/').filter(Boolean), route = parts[0] || (A.user() && !location.hash ? 'dashboard' : 'home');
     const view = $('#view'); currentId = null;
     document.body.classList.toggle('gated', !error && needGate());
     if (error) view.innerHTML = `<h1>Không tải được dữ liệu</h1>${box(esc(error))}`;
@@ -372,7 +403,7 @@
       e.preventDefault(); const d = new FormData(f), btn = f.querySelector('button[type=submit]'), msg = $('#loginMsg');
       btn.disabled = true; btn.textContent = 'Đang đăng nhập…'; msg.textContent = '';
       const fromGate = document.body.classList.contains('gated');
-      A.login(d.get('user').trim(), d.get('pass').trim()).then(() => { acctUI(); if (fromGate) render(); else go('/dashboard'); })
+      A.login(d.get('user').trim(), d.get('pass').trim(), d.has('remember')).then(() => { acctUI(); if (fromGate && location.hash && !['#/','#/login','#/dashboard'].includes(location.hash)) render(); else { go('/dashboard'); render(); } })
         .catch((err) => { msg.textContent = err.message; btn.disabled = false; btn.textContent = 'Đăng nhập'; });
       return;
     }
@@ -433,9 +464,12 @@
   let keepScroll = null;   // "Xem thêm" ở trang Từ vựng: giữ nguyên vị trí cuộn
   document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a[data-keep-scroll]'); if (a) keepScroll = window.pageYOffset; }, true);
   window.addEventListener('hashchange', render);
-  window.addEventListener('storage', (e) => { if (e.key === P.KEY && !currentId) render(); });
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'mathbridge_session') { acctUI(); render(); }
+    else if (e.key === P.KEY && !currentId) render();
+  });
   A.onChange(() => { acctUI(); const r = (location.hash.slice(1) || '/').split('?')[0].split('/')[1] || 'home';
-    if (needGate() && !document.body.classList.contains('gated')) render(); else if (currentId) completeUI(); else if (['dashboard', 'progress'].indexOf(r) >= 0 || (r === 'login' && !document.getElementById('loginForm'))) render(); });
+    if (!location.hash && A.user()) render(); else if (needGate() && !document.body.classList.contains('gated')) render(); else if (currentId) completeUI(); else if (['dashboard', 'progress'].indexOf(r) >= 0 || (r === 'login' && !document.getElementById('loginForm'))) render(); });
 
   const NC = { cache: 'no-cache' };   /* luôn hỏi lại máy chủ: bài mới đẩy lên GitHub hiện ngay, không bị bản cũ trong bộ nhớ đệm */
   async function init() {
