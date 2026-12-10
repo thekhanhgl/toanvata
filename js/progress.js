@@ -29,7 +29,28 @@
     } catch (e) { return null; }
     return true;
   }
-  function session() { if (!API) return null; try { var s = JSON.parse(ls(SESSION)); return s && s.token && s.user ? s : null; } catch (e) { return null; } }
+  function clearSession() {
+    ls(SESSION, null);
+    try { sessionStorage.removeItem(SESSION); } catch (e) { /* storage unavailable */ }
+  }
+  function session() {
+    if (!API) return null;
+    var raw;
+    try { raw = sessionStorage.getItem(SESSION); } catch (e) { /* private storage unavailable */ }
+    try {
+      var s = JSON.parse(raw || ls(SESSION));
+      if (!s || !s.token || !s.user) return null;
+      var expiry = String(s.token).split('.')[1];
+      if (/^\d{13}$/.test(expiry) && Number(expiry) <= Date.now()) return null;
+      return s;
+    } catch (e) { return null; }
+  }
+  function storeSession(data, remember) {
+    clearSession();
+    if (remember) return ls(SESSION, JSON.stringify(data));
+    try { sessionStorage.setItem(SESSION, JSON.stringify(data)); return true; }
+    catch (e) { return false; }
+  }
   function stillSignedIn(s) { var current = session(); return !!current && current.token === s.token; }
   function key() { var s = session(); return s ? BASE + ':' + s.user.tk.toLowerCase() : BASE; }
   function empty() { return { version: 1, grade: 10, completed: {}, history: [], quiz: {} }; }
@@ -73,7 +94,7 @@
     save(d);
   }
   function handleAuth(res) {
-    if (res && res.auth) { ls(SESSION, null); Account.status = 'Phiên đăng nhập hết hạn, hãy đăng nhập lại.'; notify(); return true; }
+    if (res && res.auth) { clearSession(); Account.status = 'Phiên đăng nhập hết hạn, hãy đăng nhập lại.'; notify(); return true; }
     return false;
   }
   function flush() {
@@ -118,7 +139,7 @@
       save(d);
       queue({ type: 'quiz', id: id, title: titleOf(id) || r.title, level: r.level, right: r.right, total: r.total, done: r.done });
     },
-    setGrade: function (g) { var d = load(); d.grade = g; return save(d); },
+    setGrade: function (g) { var d = load(); d.grade = g; d.selectedGrade = g; return save(d); },
     reset: function () { return save(empty()); }
   };
   var titles = {};
@@ -135,16 +156,16 @@
     enabled: !!API,
     status: '',
     user: function () { var s = session(); return s ? s.user : null; },
-    login: function (user, pass) {
+    login: function (user, pass, remember) {
       if (!API) return Promise.reject(new Error('Website chưa bật đăng nhập.'));
       return post({ action: 'login', user: user, pass: pass }).then(function (res) {
         if (!res.ok) throw new Error(res.error || 'Đăng nhập không thành công.');
-        if (!ls(SESSION, JSON.stringify({ token: res.token, user: res.user }))) throw new Error('Trình duyệt chưa cho phép lưu phiên đăng nhập.');
+        if (!storeSession({ token: res.token, user: res.user }, remember !== false)) throw new Error('Trình duyệt chưa cho phép lưu phiên đăng nhập.');
         merge(res.progress); Account.status = 'Đã tải tiến độ từ tài khoản.'; notify(); flushSoon();
         return res.user;
       }, function () { throw new Error('Không kết nối được máy chủ. Kiểm tra mạng Internet.'); });
     },
-    logout: function () { var go = function () { ls(SESSION, null); Account.status = ''; notify(); }; return flush().then(go, go); },
+    logout: function () { var go = function () { clearSession(); Account.status = ''; notify(); }; return flush().then(go, go); },
     refresh: function () {
       var s = session(); if (!API || !s) return Promise.resolve();
       return post({ action: 'progress', token: s.token }).then(function (res) {
@@ -157,7 +178,7 @@
       return post({ action: 'changePass', token: s.token, oldPass: oldPass, newPass: newPass }).then(function (res) {
         if (handleAuth(res)) throw new Error('Phiên đăng nhập hết hạn, hãy đăng nhập lại.');
         if (!res.ok) throw new Error(res.error || 'Không đổi được mật khẩu.');
-        if (stillSignedIn(s)) ls(SESSION, null);
+        if (stillSignedIn(s)) clearSession();
         return true;
       }, function () { throw new Error('Không kết nối được máy chủ. Kiểm tra mạng Internet.'); });
     },
