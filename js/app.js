@@ -93,7 +93,7 @@
       <h1 class="slogan">PKS MathEnglish</h1>
       <p class="lead">Hiểu Toán bằng tiếng Việt, làm quen Toán bằng tiếng Anh!</p>
       <p class="steps-line">Hiểu Toán – Vững tiếng Anh – Học theo cách của bạn.</p>
-      <div class="row"><a class="btn" href="#/dashboard">Tiếp tục học</a><a class="btn ghost" href="lab/">Kiểm tra năng lực vectơ</a><a class="btn ghost" href="#/courses">Xem các bài học</a></div></div></section>
+      <div class="row"><a class="btn" href="#/dashboard">Tiếp tục học</a><a class="btn ghost" href="lab/">Kiểm tra năng lực vectơ</a><a class="btn ghost" href="exam/">Ôn thi tốt nghiệp</a><a class="btn ghost" href="#/courses">Xem các bài học</a></div></div></section>
     <section class="levels-intro" aria-labelledby="lvTitle"><h2 id="lvTitle">Học Toán theo ba mức ngôn ngữ</h2>
       <p class="muted">Mỗi bài học có ba cách trình bày trên cùng một trang. Em tự chọn mức phù hợp và đổi mức bằng một nút bấm; nội dung Toán giữ nguyên.</p>
       <div class="grid levels">

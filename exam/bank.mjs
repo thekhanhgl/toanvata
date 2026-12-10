@@ -12,7 +12,8 @@ export const bank = [
     315
    ]
   ],
-  "key": "C"
+  "key": "C",
+  "topic": "Vectơ"
  },
  {
   "id": "2025-I-2",
@@ -27,7 +28,8 @@ export const bank = [
     451
    ]
   ],
-  "key": "C"
+  "key": "C",
+  "topic": "Hình học không gian"
  },
  {
   "id": "2025-I-3",
@@ -42,7 +44,8 @@ export const bank = [
     583
    ]
   ],
-  "key": "C"
+  "key": "C",
+  "topic": "Thống kê"
  },
  {
   "id": "2025-I-4",
@@ -57,7 +60,8 @@ export const bank = [
     654
    ]
   ],
-  "key": "D"
+  "key": "D",
+  "topic": "Tọa độ không gian"
  },
  {
   "id": "2025-I-5",
@@ -72,7 +76,8 @@ export const bank = [
     704
    ]
   ],
-  "key": "A"
+  "key": "A",
+  "topic": "Nguyên hàm và tích phân"
  },
  {
   "id": "2025-I-6",
@@ -87,7 +92,8 @@ export const bank = [
     746
    ]
   ],
-  "key": "C"
+  "key": "C",
+  "topic": "Dãy số"
  },
  {
   "id": "2025-I-7",
@@ -102,7 +108,8 @@ export const bank = [
     132
    ]
   ],
-  "key": "D"
+  "key": "D",
+  "topic": "Lượng giác"
  },
  {
   "id": "2025-I-8",
@@ -117,7 +124,8 @@ export const bank = [
     202
    ]
   ],
-  "key": "B"
+  "key": "B",
+  "topic": "Nguyên hàm và tích phân"
  },
  {
   "id": "2025-I-9",
@@ -132,7 +140,8 @@ export const bank = [
     278
    ]
   ],
-  "key": "A"
+  "key": "A",
+  "topic": "Tọa độ không gian"
  },
  {
   "id": "2025-I-10",
@@ -147,7 +156,8 @@ export const bank = [
     327
    ]
   ],
-  "key": "C"
+  "key": "C",
+  "topic": "Mũ và lôgarit"
  },
  {
   "id": "2025-I-11",
@@ -162,7 +172,8 @@ export const bank = [
     498
    ]
   ],
-  "key": "B"
+  "key": "B",
+  "topic": "Khảo sát hàm số"
  },
  {
   "id": "2025-I-12",
@@ -177,7 +188,8 @@ export const bank = [
     553
    ]
   ],
-  "key": "D"
+  "key": "D",
+  "topic": "Hình học không gian"
  },
  {
   "id": "2025-II-1",
@@ -192,7 +204,8 @@ export const bank = [
     689
    ]
   ],
-  "key": "ĐSSS"
+  "key": "ĐSSS",
+  "topic": "Khảo sát hàm số"
  },
  {
   "id": "2025-II-2",
@@ -212,7 +225,8 @@ export const bank = [
     203
    ]
   ],
-  "key": "ĐSĐS"
+  "key": "ĐSĐS",
+  "topic": "Nguyên hàm và tích phân"
  },
  {
   "id": "2025-II-3",
@@ -227,7 +241,8 @@ export const bank = [
     435
    ]
   ],
-  "key": "ĐSĐS"
+  "key": "ĐSĐS",
+  "topic": "Tọa độ không gian"
  },
  {
   "id": "2025-II-4",
@@ -242,7 +257,8 @@ export const bank = [
     602
    ]
   ],
-  "key": "ĐĐSĐ"
+  "key": "ĐĐSĐ",
+  "topic": "Xác suất"
  },
  {
   "id": "2025-III-1",
@@ -257,7 +273,8 @@ export const bank = [
     776
    ]
   ],
-  "key": "1260"
+  "key": "1260",
+  "topic": "Xác suất"
  },
  {
   "id": "2025-III-2",
@@ -272,7 +289,8 @@ export const bank = [
     152
    ]
   ],
-  "key": "1536"
+  "key": "1536",
+  "topic": "Tối ưu hóa"
  },
  {
   "id": "2025-III-3",
@@ -287,7 +305,8 @@ export const bank = [
     251
    ]
   ],
-  "key": "2650"
+  "key": "2650",
+  "topic": "Tối ưu hóa"
  },
  {
   "id": "2025-III-4",
@@ -302,7 +321,8 @@ export const bank = [
     329
    ]
   ],
-  "key": "1,04"
+  "key": "1,04",
+  "topic": "Hình học không gian"
  },
  {
   "id": "2025-III-5",
@@ -317,7 +337,8 @@ export const bank = [
     476
    ]
   ],
-  "key": "1008"
+  "key": "1008",
+  "topic": "Tổ hợp"
  },
  {
   "id": "2025-III-6",
@@ -332,7 +353,8 @@ export const bank = [
     748
    ]
   ],
-  "key": "96,5"
+  "key": "96,5",
+  "topic": "Hình học không gian"
  },
  {
   "id": "2026-I-1",
@@ -347,7 +369,8 @@ export const bank = [
     226
    ]
   ],
-  "key": "D"
+  "key": "D",
+  "topic": "Mũ và lôgarit"
  },
  {
   "id": "2026-I-2",
@@ -362,7 +385,8 @@ export const bank = [
     447
    ]
   ],
-  "key": "B"
+  "key": "B",
+  "topic": "Vectơ"
  },
  {
   "id": "2026-I-3",
@@ -377,7 +401,8 @@ export const bank = [
     516
    ]
   ],
-  "key": "C"
+  "key": "C",
+  "topic": "Xác suất"
  },
  {
   "id": "2026-I-4",
@@ -392,7 +417,8 @@ export const bank = [
     707
    ]
   ],
-  "key": "C"
+  "key": "C",
+  "topic": "Khảo sát hàm số"
  },
  {
   "id": "2026-I-5",
@@ -412,7 +438,8 @@ export const bank = [
     70
    ]
   ],
-  "key": "B"
+  "key": "B",
+  "topic": "Nguyên hàm và tích phân"
  },
  {
   "id": "2026-I-6",
@@ -427,7 +454,8 @@ export const bank = [
     211
    ]
   ],
-  "key": "C"
+  "key": "C",
+  "topic": "Thống kê"
  },
  {
   "id": "2026-I-7",
@@ -442,7 +470,8 @@ export const bank = [
     259
    ]
   ],
-  "key": "B"
+  "key": "B",
+  "topic": "Dãy số"
  },
  {
   "id": "2026-I-8",
@@ -457,7 +486,8 @@ export const bank = [
     328
    ]
   ],
-  "key": "A"
+  "key": "A",
+  "topic": "Đạo hàm"
  },
  {
   "id": "2026-I-9",
@@ -472,7 +502,8 @@ export const bank = [
     396
    ]
   ],
-  "key": "C"
+  "key": "C",
+  "topic": "Tọa độ không gian"
  },
  {
   "id": "2026-I-10",
@@ -487,7 +518,8 @@ export const bank = [
     474
    ]
   ],
-  "key": "D"
+  "key": "D",
+  "topic": "Bất phương trình"
  },
  {
   "id": "2026-I-11",
@@ -502,7 +534,8 @@ export const bank = [
     525
    ]
   ],
-  "key": "A"
+  "key": "A",
+  "topic": "Đạo hàm"
  },
  {
   "id": "2026-I-12",
@@ -517,7 +550,8 @@ export const bank = [
     573
    ]
   ],
-  "key": "A"
+  "key": "A",
+  "topic": "Dãy số"
  },
  {
   "id": "2026-II-1",
@@ -537,7 +571,8 @@ export const bank = [
     211
    ]
   ],
-  "key": "ĐSĐĐ"
+  "key": "ĐSĐĐ",
+  "topic": "Tọa độ không gian"
  },
  {
   "id": "2026-II-2",
@@ -552,7 +587,8 @@ export const bank = [
     520
    ]
   ],
-  "key": "ĐĐSS"
+  "key": "ĐĐSS",
+  "topic": "Xác suất"
  },
  {
   "id": "2026-II-3",
@@ -572,7 +608,8 @@ export const bank = [
     105
    ]
   ],
-  "key": "ĐĐSS"
+  "key": "ĐĐSS",
+  "topic": "Nguyên hàm và tích phân"
  },
  {
   "id": "2026-II-4",
@@ -587,7 +624,8 @@ export const bank = [
     229
    ]
   ],
-  "key": "ĐĐĐS"
+  "key": "ĐĐĐS",
+  "topic": "Khảo sát hàm số"
  },
  {
   "id": "2026-III-1",
@@ -602,7 +640,8 @@ export const bank = [
     566
    ]
   ],
-  "key": "1856"
+  "key": "1856",
+  "topic": "Xác suất"
  },
  {
   "id": "2026-III-2",
@@ -622,7 +661,8 @@ export const bank = [
     82
    ]
   ],
-  "key": "1275"
+  "key": "1275",
+  "topic": "Hệ phương trình"
  },
  {
   "id": "2026-III-3",
@@ -637,7 +677,8 @@ export const bank = [
     352
    ]
   ],
-  "key": "5,91"
+  "key": "5,91",
+  "topic": "Nguyên hàm và tích phân"
  },
  {
   "id": "2026-III-4",
@@ -652,7 +693,8 @@ export const bank = [
     731
    ]
   ],
-  "key": "1152"
+  "key": "1152",
+  "topic": "Tổ hợp"
  },
  {
   "id": "2026-III-5",
@@ -667,7 +709,8 @@ export const bank = [
     914
    ]
   ],
-  "key": "1990"
+  "key": "1990",
+  "topic": "Tối ưu hóa"
  },
  {
   "id": "2026-III-6",
@@ -682,6 +725,7 @@ export const bank = [
     980
    ]
   ],
-  "key": "7,35"
+  "key": "7,35",
+  "topic": "Hình học không gian"
  }
 ];
