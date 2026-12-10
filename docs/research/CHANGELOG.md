@@ -7,3 +7,7 @@ Các thay đổi tiếp theo: chế độ cố định dùng cùng câu hỏi, �
 
 cc64c43 — chế độ cố định, nhật ký luyện, giao diện và kiểm tra hồi quy.
 583cc3c — ôn thuật ngữ trong ngữ cảnh, khôi phục tệp CSV, mô tả thống kê và trang nghiên cứu.
+
+## 10/12/2026 • Ôn thi tốt nghiệp và tái thẩm định
+
+Bổ sung ngân hàng đề Toán 2025–2026, ghép đề thử 90 phút, lưu tiến độ và gợi ý ôn sau nộp. Sửa thứ tự củng cố kỹ năng yếu. Kết quả và giới hạn được ghi tại [phiếu thẩm định lại](JURY_REVIEW_2026-12-10.md).
