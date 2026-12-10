@@ -8,7 +8,17 @@
 (function (w) {
   'use strict';
   /* Địa chỉ Web app Apps Script (…/exec). Để trống thì website chạy như cũ, không có đăng nhập. */
-  var API = w.MATHBRIDGE_API || '';
+  var schoolSite = w.location.hostname === 'thekhanhgl.github.io' && w.location.pathname.startsWith('/toanvata/');
+  var API = w.MATHBRIDGE_API || (schoolSite ? 'https://script.google.com/macros/s/AKfycbzSvi4V7nEjbNQjbRDyz9ihovCnb3zpr5FMIIpP75St3pj-xLAPtJjYu1GVezVhK8qyjA/exec' : '');
+  if (w.parent !== w) {
+    try {
+      if (w.parent.MathBridgeAccount && w.parent.MathBridgeProgress) {
+        w.MathBridgeAccount = w.parent.MathBridgeAccount;
+        w.MathBridgeProgress = w.parent.MathBridgeProgress;
+        return;
+      }
+    } catch (e) { /* Standalone lesson in a cross-origin frame. */ }
+  }
   var BASE = 'mathbridge_progress', SESSION = 'mathbridge_session', OUTBOX = 'mathbridge_outbox';
   var listeners = [];
 
@@ -20,6 +30,7 @@
     return true;
   }
   function session() { if (!API) return null; try { var s = JSON.parse(ls(SESSION)); return s && s.token && s.user ? s : null; } catch (e) { return null; } }
+  function stillSignedIn(s) { var current = session(); return !!current && current.token === s.token; }
   function key() { var s = session(); return s ? BASE + ':' + s.user.tk.toLowerCase() : BASE; }
   function empty() { return { version: 1, grade: 10, completed: {}, history: [], quiz: {} }; }
   function load() {
@@ -58,7 +69,7 @@
       var k = h.id + h.type + h.at; if (seen[k]) return false; seen[k] = 1; return true;
     }).sort(function (a, b) { return a.at < b.at ? 1 : -1; }).slice(0, 100);
     if (remote.lastLesson && !d.lastLesson) d.lastLesson = remote.lastLesson;
-    d.quiz = remote.quiz || d.quiz || {};
+    d.quiz = Object.assign({}, d.quiz, remote.quiz || {});
     save(d);
   }
   function handleAuth(res) {
@@ -71,6 +82,7 @@
     busy = true; var sending = a.slice(0, 100);
     return post({ action: 'sync', token: s.token, events: sending }).then(function (res) {
       busy = false;
+      if (!stillSignedIn(s)) { flushSoon(); return; }
       if (handleAuth(res)) return;
       if (!res.ok) throw new Error(res.error || 'Lỗi máy chủ');
       var rest = outbox().filter(function (e) { return !sending.some(function (x) { return x.uid === e.uid; }); });
@@ -127,8 +139,8 @@
       if (!API) return Promise.reject(new Error('Website chưa bật đăng nhập.'));
       return post({ action: 'login', user: user, pass: pass }).then(function (res) {
         if (!res.ok) throw new Error(res.error || 'Đăng nhập không thành công.');
-        ls(SESSION, JSON.stringify({ token: res.token, user: res.user }));
-        merge(res.progress); Account.status = 'Đã tải tiến độ từ tài khoản.'; notify(); flush();
+        if (!ls(SESSION, JSON.stringify({ token: res.token, user: res.user }))) throw new Error('Trình duyệt chưa cho phép lưu phiên đăng nhập.');
+        merge(res.progress); Account.status = 'Đã tải tiến độ từ tài khoản.'; notify(); flushSoon();
         return res.user;
       }, function () { throw new Error('Không kết nối được máy chủ. Kiểm tra mạng Internet.'); });
     },
@@ -136,7 +148,7 @@
     refresh: function () {
       var s = session(); if (!API || !s) return Promise.resolve();
       return post({ action: 'progress', token: s.token }).then(function (res) {
-        if (handleAuth(res) || !res.ok) return; merge(res.progress); notify(); flush();
+        if (!stillSignedIn(s) || handleAuth(res) || !res.ok) return; merge(res.progress); notify(); flush();
       }, function () { /* mất mạng: dùng bản trên máy */ });
     },
     /* Đổi mật khẩu: cần mật khẩu hiện tại; máy chủ ghi mật khẩu mới vào trang HocSinh */
@@ -145,6 +157,7 @@
       return post({ action: 'changePass', token: s.token, oldPass: oldPass, newPass: newPass }).then(function (res) {
         if (handleAuth(res)) throw new Error('Phiên đăng nhập hết hạn, hãy đăng nhập lại.');
         if (!res.ok) throw new Error(res.error || 'Không đổi được mật khẩu.');
+        if (stillSignedIn(s)) ls(SESSION, null);
         return true;
       }, function () { throw new Error('Không kết nối được máy chủ. Kiểm tra mạng Internet.'); });
     },

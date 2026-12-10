@@ -277,8 +277,8 @@
         <h2>Đổi mật khẩu</h2>
         <input type="text" name="username" value="${esc(u.tk)}" autocomplete="username" hidden>
         <label class="field">Mật khẩu hiện tại<input name="old" type="password" required autocomplete="current-password"></label>
-        <label class="field">Mật khẩu mới<input name="new1" type="password" required minlength="6" maxlength="30" autocomplete="new-password" placeholder="Từ 6 đến 30 kí tự, không có dấu cách"></label>
-        <label class="field">Nhập lại mật khẩu mới<input name="new2" type="password" required minlength="6" maxlength="30" autocomplete="new-password"></label>
+        <label class="field">Mật khẩu mới<input name="new1" type="password" required minlength="12" maxlength="30" autocomplete="new-password" placeholder="Từ 12 đến 30 kí tự, không có dấu cách"></label>
+        <label class="field">Nhập lại mật khẩu mới<input name="new2" type="password" required minlength="12" maxlength="30" autocomplete="new-password"></label>
         <p id="passMsg" class="err" role="alert"></p>
         <button class="btn" type="submit">Đổi mật khẩu</button>
         <p class="muted"><small>Quên mật khẩu hiện tại, hãy hỏi giáo viên để được cấp lại.</small></p>
@@ -380,12 +380,12 @@
       e.preventDefault(); const d = new FormData(f), btn = f.querySelector('button[type=submit]'), msg = $('#passMsg');
       const o = String(d.get('old')).trim(), n1 = String(d.get('new1')).trim(), n2 = String(d.get('new2')).trim();
       msg.className = 'err'; msg.textContent = '';
-      if (n1.length < 6 || n1.length > 30) { msg.textContent = 'Mật khẩu mới phải dài từ 6 đến 30 kí tự.'; return; }
+      if (n1.length < 12 || n1.length > 30) { msg.textContent = 'Mật khẩu mới phải dài từ 12 đến 30 kí tự.'; return; }
       if (/\s/.test(n1)) { msg.textContent = 'Mật khẩu mới không được có dấu cách.'; return; }
       if (n1 !== n2) { msg.textContent = 'Hai lần nhập mật khẩu mới không giống nhau.'; return; }
       if (n1 === o) { msg.textContent = 'Mật khẩu mới phải khác mật khẩu hiện tại.'; return; }
       btn.disabled = true; btn.textContent = 'Đang đổi…';
-      A.changePass(o, n1).then(() => { f.reset(); msg.className = 'ok-msg'; msg.textContent = 'Đã đổi mật khẩu. Lần sau đăng nhập bằng mật khẩu mới.'; })
+      A.changePass(o, n1).then(() => { setGuest(false); acctUI(); render(); const notice = document.getElementById('loginMsg'); if (notice) notice.textContent = 'Đã đổi mật khẩu. Hãy đăng nhập lại bằng mật khẩu mới.'; })
         .catch((err) => { msg.textContent = err.message; })
         .then(() => { btn.disabled = false; btn.textContent = 'Đổi mật khẩu'; });
       return;
