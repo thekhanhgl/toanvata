@@ -1,3 +1,5 @@
+import {replay,limit} from './trial-model.mjs';
+import {skills} from './model.mjs';
 const el=id=>document.getElementById(id),rows=[];
 let session,kind,exported=true;
 window.addEventListener('beforeunload',e=>{if(!exported){e.preventDefault();e.returnValue='';}});
@@ -5,7 +7,22 @@ function render(){
  el('list').replaceChildren(...rows.map(r=>{
  const label=document.createElement('label'),input=document.createElement('input');
  label.textContent=r.id+' · '+r.arm+' · điểm sau';input.type='number';input.min=0;input.max=10;input.step=.1;input.value=r.post;
- input.onchange=()=>{if(!input.checkValidity()){input.reportValidity();input.value=r.post;return;}r.post=input.value===''?'':String(Number(input.value));exported=false;render();};label.append(input);return label;
+ input.onchange=()=>{if(!input.checkValidity()){input.reportValidity();input.value=r.post;return;}r.post=input.value===''?'':String(Number(input.value));exported=false;render();};label.append(input);
+ const box=document.createElement('div'),link=document.createElement('a');
+ const assignment={kind,session,id:r.id,arm:r.arm};
+ link.href='trial.html#'+new URLSearchParams(assignment);link.textContent='Mở hoặc sao chép liên kết luyện riêng';
+ const audit=document.createElement('label'),file=document.createElement('input'),result=document.createElement('p');
+ file.type='file';file.accept='.json';audit.append('Đối chiếu nhật ký đã nhận',file);
+ result.textContent=r.audit||'';result.setAttribute('role','status');
+ file.onchange=async()=>{
+   try{
+     const f=file.files[0];if(!f||f.size>20000)throw Error('Tệp không hợp lệ.');
+     const events=replay(assignment,JSON.parse(await f.text()));
+     const counts=skills.map((skill,i)=>skill.name+' '+events.filter(e=>e.skill===i&&e.ok).length+'/'+events.filter(e=>e.skill===i).length);
+     result.textContent=events.length+'/'+limit+' lượt · đúng/đã làm: '+counts.join(' · ');r.audit=result.textContent;
+   }catch(err){result.textContent='Chưa đối chiếu được. '+err.message;r.audit=result.textContent;}
+ };
+ box.append(label,link,audit,result);return box;
  }));
  el('summary').textContent=['fixed','adaptive'].map(group=>{
  const records=rows.filter(r=>r.arm===group),paired=records.filter(r=>r.post!=='');
