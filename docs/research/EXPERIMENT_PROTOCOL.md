@@ -9,3 +9,5 @@ Gợi ý khả thi: hai buổi luyện 20 phút và một lần đo trễ sau 7 
 Phân tích: báo n, số thiếu, trung bình, trung vị, độ lệch chuẩn mẫu, điểm tăng ghép cặp, phân bố, chênh lệch giữa nhóm và khoảng tin cậy. Ưu tiên điều chỉnh điểm trước nếu giả định mô hình phù hợp. Nếu ngẫu nhiên theo lớp, dùng phân tích theo cụm. Không suy ra ý nghĩa từ việc một nhóm có p<0,05 còn nhóm kia không. Chỉ tính kích thước ảnh hưởng khi xác định đơn vị, mẫu số và đủ độ phân tán. Báo cả kết quả ngược giả thuyết.
 
 Thử khả dụng và mạng yếu là nghiên cứu phụ: ghi hoàn thành tác vụ, số lần cần trợ giúp, tải lần đầu và mở lại sau khi cache. Hai nhánh cùng dùng mô phỏng nên so sánh này chưa tách được hiệu quả riêng của mô phỏng. Muốn đánh giá cần một phép đối chứng riêng.
+
+Bản ngày 11/12/2026 có trang luyện theo mã cho hai nhánh, hướng dẫn giữ nhật ký, ma trận đề chuyển giao và cách xử lý lượt dừng sớm tại [phiếu tái thẩm định](JURY_REVIEW_2026-12-11.md).
